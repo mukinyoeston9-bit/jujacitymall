@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>Juja City Mall</title>
+<title>Juja City Mall — Juja's Premier Shopping Destination</title>
 <style>
 :root{
   --primary:#0A7E8C;--primary-dark:#075F6B;--primary-deep:#03414D;
@@ -12,182 +12,221 @@
   --text:#02262D;--text-mid:#2A6670;--text-light:#6AABB2;--white:#fff;
 }
 *{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:'Segoe UI',sans-serif;color:var(--text);background:var(--white);}
-a,button{cursor:pointer;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',system-ui,sans-serif;color:var(--text);background:var(--white);-webkit-font-smoothing:antialiased;}
+a,button{cursor:pointer;text-decoration:none;}
 .hidden{display:none!important;}
 
-.topbar{background:var(--primary-deep);color:var(--accent-light);text-align:center;font-size:12px;padding:7px;letter-spacing:0.3px;}
-.topbar span{margin:0 12px;}
+/* TOPBAR */
+.topbar{background:var(--primary-deep);color:var(--accent-light);text-align:center;font-size:12px;padding:8px;letter-spacing:0.4px;}
+.topbar span{margin:0 16px;opacity:0.9;}
 
-nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:2px solid var(--cream-dark);display:flex;align-items:center;justify-content:space-between;padding:0 5%;box-shadow:0 2px 12px rgba(10,126,140,0.08);}
-.logo{display:flex;align-items:center;gap:12px;padding:12px 0;cursor:pointer;}
+/* NAV */
+nav{position:sticky;top:0;z-index:200;background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--cream-dark);display:flex;align-items:center;justify-content:space-between;padding:0 5%;box-shadow:0 2px 20px rgba(10,126,140,0.08);}
+.logo{display:flex;align-items:center;gap:12px;padding:13px 0;cursor:pointer;}
 .logo-text-wrap{display:flex;flex-direction:column;line-height:1.1;}
-.logo-name{font-size:17px;font-weight:800;color:var(--primary);letter-spacing:0.5px;}
+.logo-name{font-size:17px;font-weight:800;color:var(--primary);letter-spacing:0.3px;}
 .logo-name span{color:var(--accent);}
-.logo-sub{font-size:9px;font-weight:600;color:var(--text-light);letter-spacing:2px;text-transform:uppercase;}
-.nav-links{display:flex;gap:24px;align-items:center;}
-.nav-links a{font-size:13px;font-weight:600;color:var(--text-mid);transition:color 0.2s;text-decoration:none;}
+.logo-sub{font-size:9px;font-weight:700;color:var(--text-light);letter-spacing:2.5px;text-transform:uppercase;margin-top:1px;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{font-size:13px;font-weight:600;color:var(--text-mid);transition:color 0.2s;position:relative;}
 .nav-links a:hover{color:var(--primary);}
-.nav-cta{background:var(--primary);color:var(--white)!important;padding:9px 20px;border-radius:6px;}
+.nav-links a:not(.nav-cta)::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--accent);transition:width 0.2s;border-radius:2px;}
+.nav-links a:not(.nav-cta):hover::after{width:100%;}
+.nav-cta{background:var(--primary);color:var(--white)!important;padding:9px 22px;border-radius:8px;font-size:13px!important;font-weight:700!important;transition:all 0.2s!important;box-shadow:0 2px 8px rgba(10,126,140,0.25);}
+.nav-cta:hover{background:var(--primary-dark)!important;transform:translateY(-1px);box-shadow:0 4px 14px rgba(10,126,140,0.35)!important;}
 
-.hero{position:relative;min-height:88vh;display:flex;align-items:center;overflow:hidden;background:linear-gradient(135deg,var(--primary-deep),var(--primary),#0AABB8);background-size:cover;background-position:center;}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(3,65,77,0.92),rgba(10,126,140,0.75));z-index:1;}
+/* HERO */
+.hero{position:relative;min-height:90vh;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:url('https://i.ibb.co/57pwhn7/unnamed-20.jpg');background-size:cover;background-position:center;transform:scale(1.05);transition:transform 8s ease;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(3,65,77,0.94) 0%,rgba(10,126,140,0.82) 60%,rgba(3,65,77,0.7) 100%);}
 .hero-content{position:relative;z-index:2;max-width:660px;padding:80px 5%;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(56,210,217,0.15);color:var(--accent-light);font-size:12px;font-weight:600;padding:7px 16px;border-radius:24px;margin-bottom:24px;border:1px solid rgba(56,210,217,0.3);}
-.hero h1{font-size:52px;font-weight:900;color:var(--white);line-height:1.05;margin-bottom:20px;letter-spacing:-1px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(56,210,217,0.15);color:var(--accent-light);font-size:12px;font-weight:700;padding:7px 18px;border-radius:24px;margin-bottom:28px;border:1px solid rgba(56,210,217,0.3);letter-spacing:0.5px;backdrop-filter:blur(8px);}
+.hero h1{font-size:54px;font-weight:900;color:var(--white);line-height:1.04;margin-bottom:20px;letter-spacing:-1.5px;}
 .hero h1 em{font-style:normal;color:var(--accent-light);}
-.hero p{font-size:17px;color:rgba(255,255,255,0.75);line-height:1.75;margin-bottom:36px;max-width:520px;}
+.hero p{font-size:17px;color:rgba(255,255,255,0.78);line-height:1.8;margin-bottom:38px;max-width:520px;}
 .hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
-.btn-primary{background:var(--accent);color:var(--primary-deep);padding:14px 30px;border-radius:8px;font-weight:800;font-size:15px;border:none;}
-.btn-primary:hover{background:var(--accent-light);}
-.btn-ghost{border:2px solid rgba(56,210,217,0.5);color:var(--accent-light);padding:14px 28px;border-radius:8px;font-weight:600;font-size:15px;background:transparent;}
-.btn-ghost:hover{background:rgba(56,210,217,0.1);}
+.btn-primary{background:var(--accent);color:var(--primary-deep);padding:14px 32px;border-radius:10px;font-weight:800;font-size:15px;border:none;transition:all 0.2s;box-shadow:0 4px 16px rgba(56,210,217,0.35);}
+.btn-primary:hover{background:var(--accent-light);transform:translateY(-2px);box-shadow:0 6px 20px rgba(56,210,217,0.45);}
+.btn-ghost{border:2px solid rgba(56,210,217,0.5);color:var(--accent-light);padding:14px 30px;border-radius:10px;font-weight:600;font-size:15px;background:transparent;transition:all 0.2s;}
+.btn-ghost:hover{background:rgba(56,210,217,0.12);border-color:var(--accent);transform:translateY(-2px);}
 .hero-stats{position:absolute;right:0;bottom:0;z-index:2;display:grid;grid-template-columns:1fr 1fr;}
-.stat-box{background:rgba(3,65,77,0.85);padding:24px 32px;text-align:center;backdrop-filter:blur(8px);border:1px solid rgba(56,210,217,0.15);}
-.stat-num{font-size:28px;font-weight:900;color:var(--accent);}
-.stat-label{font-size:11px;color:rgba(255,255,255,0.6);font-weight:500;margin-top:3px;letter-spacing:0.5px;text-transform:uppercase;}
+.stat-box{background:rgba(3,65,77,0.88);padding:26px 34px;text-align:center;backdrop-filter:blur(10px);border:1px solid rgba(56,210,217,0.12);}
+.stat-num{font-size:30px;font-weight:900;color:var(--accent);line-height:1;}
+.stat-label{font-size:10.5px;color:rgba(255,255,255,0.55);font-weight:600;margin-top:4px;letter-spacing:0.8px;text-transform:uppercase;}
 
-.section{padding:72px 5%;}
+/* SECTIONS */
+.section{padding:80px 5%;}
 .bg-cream{background:var(--cream);}
-.section-label{font-size:11px;font-weight:800;color:var(--primary);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px;}
-.section-title{font-size:34px;font-weight:900;color:var(--primary);line-height:1.15;margin-bottom:10px;}
-.section-sub{font-size:15px;color:var(--text-mid);max-width:500px;line-height:1.7;}
+.section-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.section-label{font-size:11px;font-weight:800;color:var(--primary);letter-spacing:3px;text-transform:uppercase;}
+.section-line{flex:1;max-width:40px;height:2px;background:var(--accent);border-radius:2px;}
+.section-title{font-size:36px;font-weight:900;color:var(--text);line-height:1.12;margin-bottom:12px;letter-spacing:-0.5px;}
+.section-sub{font-size:15px;color:var(--text-mid);max-width:500px;line-height:1.75;}
 
-.search-wrap{position:relative;max-width:540px;margin:28px 0 10px;}
-.search-input{width:100%;padding:14px 50px 14px 20px;border-radius:10px;border:2px solid var(--cream-dark);font-size:14px;font-family:inherit;outline:none;color:var(--text);background:var(--white);transition:border 0.2s;}
-.search-input:focus{border-color:var(--primary);}
-.search-count{font-size:13px;color:var(--text-light);margin-bottom:22px;min-height:20px;}
+/* SEARCH */
+.search-wrap{position:relative;max-width:560px;margin:32px 0 12px;}
+.search-input{width:100%;padding:15px 52px 15px 22px;border-radius:12px;border:2px solid var(--cream-dark);font-size:14px;font-family:inherit;outline:none;color:var(--text);background:var(--white);transition:all 0.2s;box-shadow:0 2px 8px rgba(10,126,140,0.04);}
+.search-input:focus{border-color:var(--primary);box-shadow:0 4px 16px rgba(10,126,140,0.1);}
+.search-count{font-size:13px;color:var(--text-light);margin-bottom:24px;min-height:20px;font-weight:500;}
 
-.store-filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px;}
-.filter-btn{padding:8px 18px;border-radius:24px;border:1.5px solid var(--cream-dark);font-size:13px;font-weight:600;cursor:pointer;background:var(--white);color:var(--text-mid);transition:all 0.2s;}
-.filter-btn.active,.filter-btn:hover{background:var(--primary);color:var(--white);border-color:var(--primary);}
+/* FILTERS */
+.store-filters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 32px;}
+.filter-btn{padding:8px 20px;border-radius:24px;border:1.5px solid var(--cream-dark);font-size:13px;font-weight:600;cursor:pointer;background:var(--white);color:var(--text-mid);transition:all 0.2s;letter-spacing:0.2px;}
+.filter-btn.active,.filter-btn:hover{background:var(--primary);color:var(--white);border-color:var(--primary);box-shadow:0 3px 10px rgba(10,126,140,0.2);}
 
-.stores-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:22px;}
-.store-card{border:1.5px solid var(--cream-dark);border-top:4px solid var(--primary);border-radius:14px;overflow:hidden;cursor:pointer;transition:all 0.25s;background:var(--white);}
-.store-card:hover{border-top-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 32px rgba(10,126,140,0.12);}
-.store-card-header{padding:18px 20px 0;display:flex;align-items:center;gap:14px;}
-.store-emoji{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;background:var(--cream);}
-.store-card-info h3{font-size:15px;font-weight:700;margin-bottom:4px;color:var(--primary);}
-.floor-tag{font-size:11px;font-weight:700;color:var(--primary);background:var(--cream-mid);padding:2px 8px;border-radius:8px;display:inline-block;}
-.store-card-body{padding:14px 20px 18px;}
-.store-card-body p{font-size:13px;color:var(--text-mid);line-height:1.6;margin-bottom:12px;}
+/* STORE CARDS */
+.stores-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px;}
+.store-card{border:1.5px solid var(--cream-dark);border-top:4px solid var(--primary);border-radius:16px;overflow:hidden;cursor:pointer;transition:all 0.28s cubic-bezier(0.34,1.56,0.64,1);background:var(--white);}
+.store-card:hover{border-top-color:var(--accent);transform:translateY(-6px);box-shadow:0 16px 40px rgba(10,126,140,0.14);}
+.store-card-header{padding:20px 22px 0;display:flex;align-items:center;gap:15px;}
+.store-emoji{width:52px;height:52px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;background:var(--cream);}
+.store-card-info h3{font-size:15px;font-weight:700;margin-bottom:5px;color:var(--text);letter-spacing:-0.2px;}
+.floor-tag{font-size:11px;font-weight:700;color:var(--primary);background:var(--cream-mid);padding:3px 9px;border-radius:8px;display:inline-block;letter-spacing:0.2px;}
+.store-card-body{padding:15px 22px 20px;}
+.store-card-body p{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:13px;}
 .store-tags{display:flex;flex-wrap:wrap;gap:6px;}
 .tag{font-size:11px;padding:3px 10px;border-radius:8px;font-weight:600;}
 .tag-a{background:var(--cream-mid);color:var(--primary-dark);}
 .tag-b{background:rgba(56,210,217,0.15);color:#075F6B;}
 .tag-c{background:#e8f5ee;color:#1a6636;}
-.view-btn{margin-top:14px;width:100%;padding:10px;border-radius:8px;border:1.5px solid var(--primary);background:var(--white);font-size:13px;font-weight:700;color:var(--primary);transition:all 0.2s;}
+.view-btn{margin-top:15px;width:100%;padding:11px;border-radius:10px;border:1.5px solid var(--primary);background:var(--white);font-size:13px;font-weight:700;color:var(--primary);transition:all 0.2s;letter-spacing:0.3px;}
 .view-btn:hover{background:var(--primary);color:var(--white);}
-.no-results{text-align:center;padding:48px;color:var(--text-light);grid-column:1/-1;}
+.no-results{text-align:center;padding:56px;color:var(--text-light);grid-column:1/-1;font-size:15px;}
 
-.promos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:40px;}
-.promo-card{border-radius:16px;overflow:hidden;background:var(--white);border:1.5px solid var(--cream-dark);transition:all 0.2s;}
-.promo-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(10,126,140,0.1);}
-.promo-top{height:8px;}
-.promo-body{padding:22px;}
-.promo-badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:12px;letter-spacing:0.5px;text-transform:uppercase;}
+/* PROMOS */
+.promos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px;margin-top:44px;}
+.promo-card{border-radius:18px;overflow:hidden;background:var(--white);border:1.5px solid var(--cream-dark);transition:all 0.25s;}
+.promo-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(10,126,140,0.12);}
+.promo-top{height:6px;}
+.promo-body{padding:24px;}
+.promo-badge{display:inline-block;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:14px;letter-spacing:0.5px;text-transform:uppercase;}
 .badge-hot{background:var(--cream-mid);color:var(--primary);}
 .badge-new{background:rgba(56,210,217,0.15);color:#075F6B;}
 .badge-event{background:#e6f1fb;color:#185fa5;}
-.promo-card h3{font-size:16px;font-weight:800;margin-bottom:8px;color:var(--primary);}
-.promo-card p{font-size:13px;color:var(--text-mid);line-height:1.6;margin-bottom:14px;}
-.promo-meta{display:flex;justify-content:space-between;font-size:12px;}
-.promo-store{font-weight:700;color:var(--accent);}
-.promo-date{color:var(--text-light);}
-.promo-cta{margin-top:14px;display:inline-block;background:var(--primary);color:var(--white);padding:9px 20px;border-radius:8px;font-size:13px;font-weight:700;transition:background 0.2s;}
-.promo-cta:hover{background:var(--primary-dark);}
+.promo-card h3{font-size:16px;font-weight:800;margin-bottom:9px;color:var(--text);letter-spacing:-0.2px;}
+.promo-card p{font-size:13px;color:var(--text-mid);line-height:1.65;margin-bottom:16px;}
+.promo-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.promo-store{font-weight:700;color:var(--primary);}
+.promo-date{color:var(--text-light);font-weight:500;}
+.promo-cta{margin-top:16px;display:inline-block;background:var(--primary);color:var(--white);padding:10px 22px;border-radius:9px;font-size:13px;font-weight:700;transition:all 0.2s;cursor:pointer;}
+.promo-cta:hover{background:var(--primary-dark);transform:translateY(-1px);}
 
-.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px;}
-.why-card{background:var(--white);border-radius:16px;padding:28px;border:1.5px solid var(--cream-dark);display:flex;gap:18px;transition:all 0.2s;}
-.why-card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(10,126,140,0.08);}
-.why-num{width:40px;height:40px;min-width:40px;background:var(--primary);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;}
-.why-card h3{font-size:15px;font-weight:700;margin-bottom:5px;color:var(--primary);}
-.why-card p{font-size:13px;color:var(--text-mid);line-height:1.6;}
+/* WHY */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px;}
+.why-card{background:var(--white);border-radius:16px;padding:28px;border:1.5px solid var(--cream-dark);display:flex;gap:18px;transition:all 0.22s;}
+.why-card:hover{border-color:var(--accent);box-shadow:0 8px 24px rgba(10,126,140,0.09);transform:translateY(-2px);}
+.why-num{width:42px;height:42px;min-width:42px;background:var(--primary);color:var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;box-shadow:0 4px 10px rgba(10,126,140,0.25);}
+.why-card h3{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--text);}
+.why-card p{font-size:13.5px;color:var(--text-mid);line-height:1.65;}
 
-.hours-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px;}
-.hours-row{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--cream-mid);font-size:14px;}
+/* HOURS */
+.hours-wrap{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:44px;}
+.hours-table{background:var(--white);border-radius:16px;padding:8px;border:1.5px solid var(--cream-dark);overflow:hidden;}
+.hours-row{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--cream-mid);}
 .hours-row:last-child{border-bottom:none;}
-.hours-day{font-weight:600;color:var(--text);}
-.hours-time{color:var(--primary);font-weight:700;}
-.hours-card{background:linear-gradient(135deg,var(--primary-deep),var(--primary));color:var(--white);border-radius:20px;padding:36px;text-align:center;border:2px solid var(--accent);}
-.hours-card .big-time{font-size:36px;font-weight:900;margin:18px 0 6px;color:var(--accent);}
+.hours-day{font-weight:600;color:var(--text);font-size:14px;}
+.hours-time{color:var(--primary);font-weight:700;font-size:14px;}
+.hours-card{background:linear-gradient(135deg,var(--primary-deep),var(--primary));color:var(--white);border-radius:20px;padding:40px;text-align:center;box-shadow:0 8px 32px rgba(10,126,140,0.25);}
+.hours-card .big-time{font-size:38px;font-weight:900;margin:18px 0 8px;color:var(--accent);letter-spacing:-1px;}
+.hours-card h3{font-size:20px;font-weight:800;}
+.hours-card p{margin-top:14px;font-size:14px;opacity:0.75;line-height:1.6;}
 
-.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px;}
-.map-box{border-radius:16px;overflow:hidden;height:320px;border:2px solid var(--cream-dark);}
+/* FIND */
+.find-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;margin-top:44px;}
+.map-box{border-radius:18px;overflow:hidden;height:340px;border:2px solid var(--cream-dark);box-shadow:0 4px 20px rgba(10,126,140,0.08);}
 .map-box iframe{width:100%;height:100%;border:0;}
-.find-item{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
-.find-icon{width:40px;height:40px;min-width:40px;background:var(--cream);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid var(--cream-dark);}
-.find-item strong{font-size:13px;font-weight:700;display:block;margin-bottom:2px;color:var(--primary);}
-.find-item span{font-size:13px;color:var(--text-mid);}
+.find-info h3{font-size:22px;font-weight:800;margin-bottom:24px;color:var(--text);}
+.find-item{display:flex;gap:15px;align-items:flex-start;margin-bottom:20px;}
+.find-icon{width:42px;height:42px;min-width:42px;background:var(--cream);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;border:1px solid var(--cream-dark);}
+.find-item strong{font-size:13px;font-weight:700;display:block;margin-bottom:3px;color:var(--primary);}
+.find-item span{font-size:13px;color:var(--text-mid);line-height:1.5;}
 
-.contact-section{background:linear-gradient(135deg,var(--primary-deep),var(--primary));}
+/* CONTACT */
+.contact-section{background:linear-gradient(135deg,var(--primary-deep) 0%,var(--primary) 100%);}
 .contact-section .section-label{color:var(--accent);}
-.contact-section .section-title,.contact-section .section-sub{color:var(--white);}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;}
-.form-input{padding:12px 16px;border-radius:8px;border:1px solid rgba(56,210,217,0.25);background:rgba(255,255,255,0.07);color:var(--white);font-size:14px;font-family:inherit;outline:none;width:100);}
-.form-input::placeholder{color:rgba(255,255,255,0.4);}
-.form-input:focus{border-color:var(--accent);}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
-.form-mb{margin-bottom:12px;}
-textarea.form-input{resize:vertical;min-height:115px;}
-.form-btn{background:var(--accent);color:var(--primary-deep);border:none;padding:13px 28px;border-radius:8px;font-weight:800;font-size:14px;margin-top:4px;transition:all 0.2s;}
-.form-btn:hover{background:var(--accent-light);}
+.contact-section .section-title{color:var(--white);}
+.contact-section .section-sub{color:rgba(255,255,255,0.72);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;margin-top:44px;}
+.form-input{padding:13px 17px;border-radius:10px;border:1px solid rgba(56,210,217,0.2);background:rgba(255,255,255,0.07);color:var(--white);font-size:14px;font-family:inherit;outline:none;width:100%;transition:border 0.2s;}
+.form-input::placeholder{color:rgba(255,255,255,0.38);}
+.form-input:focus{border-color:rgba(56,210,217,0.6);background:rgba(255,255,255,0.1);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px;}
+.form-mb{margin-bottom:13px;}
+textarea.form-input{resize:vertical;min-height:120px;}
+.form-btn{background:var(--accent);color:var(--primary-deep);border:none;padding:14px 30px;border-radius:10px;font-weight:800;font-size:14px;margin-top:6px;transition:all 0.2s;box-shadow:0 4px 14px rgba(56,210,217,0.3);}
+.form-btn:hover{background:var(--accent-light);transform:translateY(-1px);}
 .contact-info{color:var(--white);}
-.contact-info h3{font-size:20px;font-weight:800;margin-bottom:24px;color:var(--accent);}
-.cinfo-item{display:flex;gap:14px;margin-bottom:20px;}
-.cinfo-icon{width:40px;height:40px;min-width:40px;background:rgba(56,210,217,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(56,210,217,0.2);}
+.contact-info h3{font-size:20px;font-weight:800;margin-bottom:26px;color:var(--accent);}
+.cinfo-item{display:flex;gap:14px;margin-bottom:22px;}
+.cinfo-icon{width:42px;height:42px;min-width:42px;background:rgba(56,210,217,0.12);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid rgba(56,210,217,0.18);}
 .cinfo-text strong{font-size:13px;font-weight:700;display:block;margin-bottom:3px;color:var(--accent-light);}
-.cinfo-text span{font-size:13px;opacity:0.75;}
-.social-row{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap;}
-.soc-badge{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:8px;font-size:13px;font-weight:700;color:#fff;transition:opacity 0.2s;text-decoration:none;}
-.soc-badge:hover{opacity:0.85;}
+.cinfo-text span{font-size:13px;opacity:0.72;line-height:1.5;}
+.social-row{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;}
+.soc-badge{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:9px;font-size:13px;font-weight:700;color:#fff;transition:all 0.2s;text-decoration:none;}
+.soc-badge:hover{opacity:0.88;transform:translateY(-2px);}
 
+/* STORE DETAIL */
 #store-page{background:var(--white);min-height:100vh;}
-.store-hero{background:linear-gradient(135deg,var(--primary-deep),var(--primary));padding:48px 5% 40px;color:var(--white);}
-.back-btn{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.75);margin-bottom:20px;cursor:pointer;background:rgba(56,210,217,0.15);padding:8px 16px;border-radius:20px;border:1px solid rgba(56,210,217,0.3);transition:all 0.2s;}
-.back-btn:hover{background:rgba(56,210,217,0.25);color:var(--accent-light);}
-.store-hero-inner{display:flex;align-items:center;gap:22px;}
-.store-hero-emoji{width:72px;height:72px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:36px;background:rgba(56,210,217,0.15);border:2px solid rgba(56,210,217,0.3);}
-.store-hero h1{font-size:34px;font-weight:900;margin-bottom:4px;color:var(--white);}
-.floor-badge{font-size:12px;font-weight:700;background:rgba(56,210,217,0.2);color:var(--accent-light);padding:4px 12px;border-radius:12px;display:inline-block;margin-bottom:8px;}
-.store-content{padding:48px 5%;max-width:920px;margin:0 auto;}
-.store-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px;}
-.feat-card{background:var(--cream);border-radius:12px;padding:22px;border:1px solid var(--cream-dark);}
-.feat-icon{font-size:24px;margin-bottom:10px;}
-.feat-card h4{font-size:14px;font-weight:700;margin-bottom:5px;color:var(--primary);}
-.feat-card p{font-size:12.5px;color:var(--text-mid);line-height:1.55;}
-.store-info-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:28px;}
-.info-box{background:var(--white);border:1.5px solid var(--cream-dark);border-radius:14px;padding:24px;}
-.info-box h4{font-size:14px;font-weight:800;margin-bottom:14px;color:var(--primary);}
-.info-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--cream);font-size:13px;}
+.store-hero{padding:52px 5% 44px;color:var(--white);position:relative;overflow:hidden;}
+.store-hero::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,0.05);}
+.store-hero::after{content:'';position:absolute;bottom:-80px;left:20%;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.back-btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:rgba(255,255,255,0.78);margin-bottom:24px;cursor:pointer;background:rgba(255,255,255,0.12);padding:8px 18px;border-radius:20px;border:1px solid rgba(255,255,255,0.22);transition:all 0.2s;position:relative;z-index:1;}
+.back-btn:hover{background:rgba(255,255,255,0.22);color:#fff;}
+.store-hero-inner{display:flex;align-items:center;gap:24px;position:relative;z-index:1;}
+.store-hero-emoji{width:78px;height:78px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:38px;background:rgba(255,255,255,0.14);border:2px solid rgba(255,255,255,0.25);box-shadow:0 4px 16px rgba(0,0,0,0.1);}
+.store-hero h1{font-size:36px;font-weight:900;margin-bottom:6px;color:var(--white);letter-spacing:-0.5px;}
+.floor-badge{font-size:12px;font-weight:700;background:rgba(255,255,255,0.18);color:#fff;padding:5px 14px;border-radius:12px;display:inline-block;margin-bottom:10px;letter-spacing:0.3px;}
+.store-hero p{opacity:0.78;font-size:15px;line-height:1.6;}
+.store-content{padding:52px 5%;max-width:940px;margin:0 auto;}
+.store-about-label{font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;margin-bottom:14px;}
+.store-about-text{font-size:15.5px;color:var(--text-mid);line-height:1.8;max-width:720px;margin-bottom:36px;}
+.store-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:32px;}
+.feat-card{border-radius:14px;padding:24px;border:1px solid var(--cream-dark);transition:transform 0.2s;}
+.feat-card:hover{transform:translateY(-2px);}
+.feat-icon{font-size:26px;margin-bottom:12px;}
+.feat-card h4{font-size:14px;font-weight:700;margin-bottom:6px;}
+.feat-card p{font-size:12.5px;color:var(--text-mid);line-height:1.6;}
+.store-info-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.info-box{background:var(--white);border:1.5px solid var(--cream-dark);border-radius:16px;padding:26px;box-shadow:0 2px 12px rgba(10,126,140,0.04);}
+.info-box h4{font-size:14px;font-weight:800;margin-bottom:16px;color:var(--primary);display:flex;align-items:center;gap:8px;}
+.info-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--cream);font-size:13px;}
 .info-row:last-child{border-bottom:none;}
 .info-row span:first-child{color:var(--text-mid);}
-.info-row span:last-child{font-weight:700;color:var(--primary);}
+.info-row span:last-child{font-weight:700;color:var(--text);}
 
-.slideshow{position:relative;width:100%;height:320px;border-radius:16px;overflow:hidden;margin-bottom:28px;border:2px solid var(--cream-dark);}
-.slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0.5s ease;}
+/* SLIDESHOW */
+.slideshow{position:relative;width:100%;height:340px;border-radius:18px;overflow:hidden;margin-bottom:32px;box-shadow:0 8px 28px rgba(10,126,140,0.12);}
+.slideshow img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0.6s ease;}
 .slideshow img.active{opacity:1;}
-.slide-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.45);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;}
-.slide-prev{left:12px;}
-.slide-next{right:12px;}
-.slide-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:10;}
-.slide-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;transition:background 0.2s;}
-.slide-dot.active{background:#fff;}
+.slide-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,0.42);color:#fff;border:none;width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
+.slide-btn:hover{background:rgba(0,0,0,0.65);}
+.slide-prev{left:14px;}
+.slide-next{right:14px;}
+.slide-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:10;}
+.slide-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.5);cursor:pointer;transition:all 0.2s;}
+.slide-dot.active{background:#fff;transform:scale(1.2);}
 
-footer{background:var(--primary-deep);padding:32px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:3px solid var(--accent);}
+/* FOOTER */
+footer{background:var(--primary-deep);padding:36px 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;border-top:3px solid var(--accent);}
 .footer-logo{font-size:17px;font-weight:800;color:var(--white);}
 .footer-logo span{color:var(--accent);}
-.footer-links{display:flex;gap:22px;}
-.footer-links a{font-size:12.5px;color:rgba(255,255,255,0.45);cursor:pointer;transition:color 0.2s;text-decoration:none;}
+.footer-links{display:flex;gap:24px;flex-wrap:wrap;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.42);transition:color 0.2s;}
 .footer-links a:hover{color:var(--accent);}
+
+/* WHATSAPP */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.5);transition:transform 0.2s;}
+.wa-float:hover{transform:scale(1.1);}
 
 @media(max-width:768px){
   .hero h1{font-size:36px;}
-  .hero-stats{position:static;display:flex;flex-wrap:wrap;padding:24px 5%;}
+  .hero-stats{position:static;display:flex;flex-wrap:wrap;}
   .stat-box{flex:1;min-width:120px;}
   .why-grid,.hours-wrap,.find-grid,.contact-grid,.store-info-row{grid-template-columns:1fr;}
   .form-row{grid-template-columns:1fr;}
   .nav-links{display:none;}
+  .section{padding:56px 5%;}
 }
 </style>
 </head>
@@ -201,7 +240,7 @@ footer{background:var(--primary-deep);padding:32px 5%;display:flex;align-items:c
 
 <nav>
   <div class="logo" onclick="showPage('home')">
-    <svg viewBox="0 0 200 200" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 200 200" width="46" height="46" xmlns="http://www.w3.org/2000/svg">
       <defs><clipPath id="cl"><circle cx="100" cy="100" r="88"/></clipPath></defs>
       <circle cx="100" cy="100" r="88" fill="white"/>
       <path d="M 65,18 C 96,10 128,22 150,46 C 166,64 170,88 162,112 C 157,102 149,94 139,90 C 129,86 118,87 109,92 C 98,84 90,73 87,60 C 82,44 72,26 65,18Z" fill="#2ABDB8" clip-path="url(#cl)"/>
@@ -224,12 +263,13 @@ footer{background:var(--primary-deep);padding:32px 5%;display:flex;align-items:c
 
 <div id="home-page">
 
-<section class="hero" style="background-image:url('https://i.ibb.co/57pwhn7/unnamed-20.jpg');background-size:cover;background-position:center;">
+<section class="hero">
+  <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <div class="hero-badge">⭐ Juja's Premier Shopping Destination</div>
     <h1>Where Juja Comes<br/>to <em>Shop & Thrive</em></h1>
-    <p>Your one-stop destination for world-class shopping, dining, and entertainment — along the Thika Superhighway in the heart of Juja.</p>
+    <p>Your one-stop destination for world-class shopping, dining, and entertainment — along the Thika Superhighway in the heart of Juja, Kiambu County.</p>
     <div class="hero-btns">
       <button class="btn-primary" onclick="scrollToSection('#stores')">Explore Our Stores</button>
       <button class="btn-ghost" onclick="scrollToSection('#find')">Get Directions</button>
@@ -244,7 +284,7 @@ footer{background:var(--primary-deep);padding:32px 5%;display:flex;align-items:c
 </section>
 
 <section class="section" id="stores">
-  <div class="section-label">Store Directory</div>
+  <div class="section-eyebrow"><div class="section-label">Store Directory</div><div class="section-line"></div></div>
   <div class="section-title">Find Your Favourite Stores</div>
   <div class="section-sub">Browse all shops, restaurants, services and entertainment at Juja City Mall.</div>
   <div class="search-wrap">
@@ -264,32 +304,32 @@ footer{background:var(--primary-deep);padding:32px 5%;display:flex;align-items:c
 </section>
 
 <section class="section bg-cream" id="promos">
-  <div class="section-label">Deals & Events</div>
+  <div class="section-eyebrow"><div class="section-label">Deals & Events</div><div class="section-line"></div></div>
   <div class="section-title">What's On at Juja City Mall</div>
   <div class="section-sub">Latest promotions, offers and upcoming events happening right here at the mall.</div>
   <div class="promos-grid" id="promos-grid"></div>
 </section>
 
 <section class="section" id="why">
-  <div class="section-label">Why Choose Us</div>
+  <div class="section-eyebrow"><div class="section-label">Why Choose Us</div><div class="section-line"></div></div>
   <div class="section-title">A Mall That Works for You</div>
   <div class="section-sub">Here's what thousands of shoppers love about Juja City Mall.</div>
   <div class="why-grid">
     <div class="why-card"><div class="why-num">1</div><div><h3>Prime Location</h3><p>1km past Kenyatta Road junction on Thika Superhighway — easy access from Nairobi and Thika.</p></div></div>
     <div class="why-card"><div class="why-num">2</div><div><h3>750 Parking Spaces</h3><p>One of the largest parking lots in the region — you'll always find a spot.</p></div></div>
-    <div class="why-card"><div class="why-num">3</div><div><h3>Calm & Serene</h3><p>A relaxed, not-too-crowded environment perfect for stress-free shopping.</p></div></div>
-    <div class="why-card"><div class="why-num">4</div><div><h3>Family-Friendly</h3><p>A 2-acre kids' amusement park makes it ideal for family outings.</p></div></div>
-    <div class="why-card"><div class="why-num">5</div><div><h3>Clean & Secure</h3><p>24-hour CCTV and professional security ensure a comfortable experience.</p></div></div>
-    <div class="why-card"><div class="why-num">6</div><div><h3>All Under One Roof</h3><p>From groceries and fashion to VR gaming and a hotel — it's all here.</p></div></div>
+    <div class="why-card"><div class="why-num">3</div><div><h3>Calm & Serene</h3><p>A relaxed, not-too-crowded environment perfect for stress-free shopping and dining.</p></div></div>
+    <div class="why-card"><div class="why-num">4</div><div><h3>Family-Friendly</h3><p>A 2-acre kids' amusement park makes it ideal for family outings and weekends.</p></div></div>
+    <div class="why-card"><div class="why-num">5</div><div><h3>Clean & Secure</h3><p>24-hour CCTV and professional security ensure a safe and comfortable experience.</p></div></div>
+    <div class="why-card"><div class="why-num">6</div><div><h3>All Under One Roof</h3><p>From groceries and fashion to VR gaming and a hotel — everything you need is here.</p></div></div>
   </div>
 </section>
 
 <section class="section bg-cream" id="hours">
-  <div class="section-label">Trading Hours</div>
+  <div class="section-eyebrow"><div class="section-label">Trading Hours</div><div class="section-line"></div></div>
   <div class="section-title">Open Every Day</div>
   <div class="section-sub">We're open 7 days a week for your shopping convenience.</div>
   <div class="hours-wrap">
-    <div>
+    <div class="hours-table">
       <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">7:00 AM – 9:30 PM</span></div>
       <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">7:00 AM – 9:30 PM</span></div>
       <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">7:00 AM – 9:30 PM</span></div>
@@ -299,34 +339,34 @@ footer{background:var(--primary-deep);padding:32px 5%;display:flex;align-items:c
       <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">7:00 AM – 9:30 PM</span></div>
     </div>
     <div class="hours-card">
-      <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:700;color:var(--accent);">Open Daily</p>
+      <p style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:var(--accent);">Open Daily</p>
       <div class="big-time">7 AM – 9:30 PM</div>
-      <h3 style="font-size:20px;font-weight:800;">Monday – Sunday</h3>
-      <p style="margin-top:14px;font-size:13.5px;opacity:0.8;">We're always ready to serve you.</p>
+      <h3>Monday – Sunday</h3>
+      <p>Come visit us any day of the week — we're always ready to welcome you.</p>
     </div>
   </div>
 </section>
 
 <section class="section" id="find">
-  <div class="section-label">Find Us</div>
+  <div class="section-eyebrow"><div class="section-label">Find Us</div><div class="section-line"></div></div>
   <div class="section-title">We're Easy to Reach</div>
   <div class="section-sub">Strategically located along the Thika Superhighway in Kalimoni, Juja.</div>
   <div class="find-grid">
     <div class="map-box">
       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.654!2d37.0089269!3d-1.1177451!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f464619e5e57b%3A0x814a134f89ad8322!2sJuja%20City%20Mall!5e0!3m2!1sen!2ske!4v1" allowfullscreen loading="lazy"></iframe>
     </div>
-    <div>
-      <h3 style="font-size:22px;font-weight:800;margin-bottom:22px;color:var(--primary);">Getting Here</h3>
+    <div class="find-info">
+      <h3>Getting Here</h3>
       <div class="find-item"><div class="find-icon">📍</div><div><strong>Address</strong><span>City Mall, Kalimoni, Juja, Kiambu County, Kenya</span></div></div>
-      <div class="find-item"><div class="find-icon">🚗</div><div><strong>By Car</strong><span>1km past Kenyatta Road junction on Thika Superhighway. 750 parking spaces on-site.</span></div></div>
-      <div class="find-item"><div class="find-icon">🚌</div><div><strong>By Matatu</strong><span>Alight at Juja Town stage. Short walk from the main road.</span></div></div>
+      <div class="find-item"><div class="find-icon">🚗</div><div><strong>By Car</strong><span>1km past the Kenyatta Road junction on Thika Superhighway. 750 parking spaces on-site.</span></div></div>
+      <div class="find-item"><div class="find-icon">🚌</div><div><strong>By Matatu</strong><span>Alight at Juja Town stage — short walk from the main road.</span></div></div>
       <div class="find-item"><div class="find-icon">📞</div><div><strong>Phone</strong><span>+254 729 592 669</span></div></div>
     </div>
   </div>
 </section>
 
 <section class="section contact-section" id="contact">
-  <div class="section-label">Get in Touch</div>
+  <div class="section-eyebrow"><div class="section-label">Get in Touch</div><div class="section-line" style="background:var(--accent);opacity:0.5;"></div></div>
   <div class="section-title">We'd Love to Hear From You</div>
   <p class="section-sub">Shoppers, tenants, or business partners — we're always happy to connect.</p>
   <div class="contact-grid">
@@ -343,7 +383,7 @@ footer{background:var(--primary-deep);padding:32px 5%;display:flex;align-items:c
       <h3>Contact Information</h3>
       <div class="cinfo-item"><div class="cinfo-icon">📍</div><div class="cinfo-text"><strong>Location</strong><span>City Mall, Kalimoni, Juja, Kiambu County</span></div></div>
       <div class="cinfo-item"><div class="cinfo-icon">📞</div><div class="cinfo-text"><strong>Phone</strong><span>+254 729 592 669</span></div></div>
-      <div class="cinfo-item"><div class="cinfo-icon">🕘</div><div class="cinfo-text"><strong>Hours</strong>          <span>Monday – Sunday, 7:00 AM – 9:30 PM</span></div></div>
+      <div class="cinfo-item"><div class="cinfo-icon">🕘</div><div class="cinfo-text"><strong>Hours</strong><span>Monday – Sunday, 7:00 AM – 9:30 PM</span></div></div>
       <div class="cinfo-item"><div class="cinfo-icon">🏢</div><div class="cinfo-text"><strong>Leasing Enquiries</strong><span>Retail & office spaces available. Contact us today.</span></div></div>
       <div class="social-row">
         <a href="https://www.facebook.com/jujacitythemall" target="_blank" class="soc-badge" style="background:#1877F2;">
@@ -373,49 +413,119 @@ footer{background:var(--primary-deep);padding:32px 5%;display:flex;align-items:c
     <a onclick="scrollToSection('#find')">Find Us</a>
     <a onclick="scrollToSection('#contact')">Contact</a>
   </div>
-  <div style="font-size:12px;color:rgba(255,255,255,0.35);">© 2025 Juja City Mall. All rights reserved.</div>
+  <div style="font-size:12px;color:rgba(255,255,255,0.3);">© 2025 Juja City Mall. All rights reserved.</div>
 </footer>
 </div>
 
+<!-- STORE DETAIL PAGE -->
 <div id="store-page" class="hidden">
-  <div class="store-hero">
-    <div style="max-width:880px;margin:0 auto;">
+  <div class="store-hero" id="sp-hero">
+    <div style="max-width:900px;margin:0 auto;">
       <div class="back-btn" onclick="showPage('home')">← Back to Mall</div>
       <div class="store-hero-inner">
         <div class="store-hero-emoji" id="sp-emoji"></div>
-        <div><div class="floor-badge" id="sp-floor"></div><h1 id="sp-name"></h1><p id="sp-tagline" style="opacity:0.8;font-size:15px;"></p></div>
+        <div>
+          <div class="floor-badge" id="sp-floor"></div>
+          <h1 id="sp-name"></h1>
+          <p id="sp-tagline"></p>
+        </div>
       </div>
     </div>
   </div>
   <div class="store-content">
     <div id="sp-img-wrap"></div>
-    <div class="section-label" style="margin-top:0;">About This Store</div>
-    <p id="sp-about" style="font-size:15px;color:var(--text-mid);line-height:1.75;max-width:700px;"></p>
+    <div class="store-about-label" id="sp-label">About This Store</div>
+    <p class="store-about-text" id="sp-about"></p>
     <div class="store-features" id="sp-features"></div>
     <div class="store-info-row" id="sp-info-row"></div>
   </div>
 </div>
 
-<a href="https://wa.me/254729592669" target="_blank" style="position:fixed;bottom:28px;right:28px;z-index:999;width:58px;height:58px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,0.5);transition:transform 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+<a href="https://wa.me/254729592669" target="_blank" class="wa-float">
   <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.121 1.532 5.847L.054 23.25a.75.75 0 0 0 .916.916l5.403-1.478A11.952 11.952 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.718 9.718 0 0 1-4.964-1.36l-.357-.212-3.7 1.01 1.01-3.701-.211-.356A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
 </a>
 
 <script>
+const brands={
+  'naivas':{bg:'linear-gradient(135deg,#E65100,#FF6B00)',accent:'#007A3D',light:'#FFF3E0'},
+  'china-village':{bg:'linear-gradient(135deg,#8B0000,#C62828)',accent:'#FFD700',light:'#FFF8E1'},
+  'maxland':{bg:'linear-gradient(135deg,#1A237E,#283593)',accent:'#FFD700',light:'#E8EAF6'},
+  'caffe-leo':{bg:'linear-gradient(135deg,#3E2723,#5D4037)',accent:'#FFCA28',light:'#FFF8E1'},
+  'ranivor':{bg:'linear-gradient(135deg,#880E4F,#AD1457)',accent:'#F06292',light:'#FCE4EC'},
+  'ranis':{bg:'linear-gradient(135deg,#4A148C,#6A1B9A)',accent:'#CE93D8',light:'#F3E5F5'},
+  'optek':{bg:'linear-gradient(135deg,#01579B,#0277BD)',accent:'#4FC3F7',light:'#E1F5FE'},
+  'nila':{bg:'linear-gradient(135deg,#1B5E20,#2E7D32)',accent:'#66BB6A',light:'#E8F5E9'},
+  'caremax':{bg:'linear-gradient(135deg,#006064,#00838F)',accent:'#4DD0E1',light:'#E0F7FA'},
+  'equity':{bg:'linear-gradient(135deg,#4A0000,#8B0000)',accent:'#FFB300',light:'#FFF8E1'},
+  'bata':{bg:'linear-gradient(135deg,#B71C1C,#C62828)',accent:'#EF9A9A',light:'#FFEBEE'},
+  'funworld':{bg:'linear-gradient(135deg,#E65100,#F57C00)',accent:'#FFD54F',light:'#FFF8E1'},
+  'banking':{bg:'linear-gradient(135deg,#1A237E,#283593)',accent:'#90CAF9',light:'#E3F2FD'},
+  'petrol':{bg:'linear-gradient(135deg,#212121,#424242)',accent:'#FFD600',light:'#FFFDE7'},
+  'linahs':{bg:'linear-gradient(135deg,#880E4F,#C2185B)',accent:'#F48FB1',light:'#FCE4EC'},
+  'als-pizza':{bg:'linear-gradient(135deg,#B71C1C,#D32F2F)',accent:'#FFD54F',light:'#FFFDE7'},
+  'rhapsody':{bg:'linear-gradient(135deg,#33691E,#558B2F)',accent:'#AED581',light:'#F1F8E9'},
+  'pizza-city':{bg:'linear-gradient(135deg,#BF360C,#D84315)',accent:'#FFCC02',light:'#FFFDE7'},
+  'jory':{bg:'linear-gradient(135deg,#E65100,#BF360C)',accent:'#FFAB91',light:'#FBE9E7'},
+  'teebien':{bg:'linear-gradient(135deg,#1B5E20,#388E3C)',accent:'#A5D6A7',light:'#E8F5E9'},
+  'legacy-dental':{bg:'linear-gradient(135deg,#01579B,#1976D2)',accent:'#81D4FA',light:'#E1F5FE'},
+  'azone':{bg:'linear-gradient(135deg,#212121,#37474F)',accent:'#00BCD4',light:'#E0F7FA'},
+  'eyetti':{bg:'linear-gradient(135deg,#4A148C,#7B1FA2)',accent:'#CE93D8',light:'#F3E5F5'},
+  'meraki':{bg:'linear-gradient(135deg,#880E4F,#AD1457)',accent:'#F48FB1',light:'#FCE4EC'},
+  'shwari':{bg:'linear-gradient(135deg,#006064,#00796B)',accent:'#80CBC4',light:'#E0F2F1'},
+  'mwatu':{bg:'linear-gradient(135deg,#3E2723,#4E342E)',accent:'#FFCC80',light:'#FFF3E0'},
+  'flame':{bg:'linear-gradient(135deg,#BF360C,#E64A19)',accent:'#FFAB40',light:'#FFF3E0'},
+  'ranivor-spa':{bg:'linear-gradient(135deg,#880E4F,#C2185B)',accent:'#F48FB1',light:'#FCE4EC'},
+  'juja-wellness':{bg:'linear-gradient(135deg,#1B5E20,#2E7D32)',accent:'#A5D6A7',light:'#E8F5E9'},
+  'trudge':{bg:'linear-gradient(135deg,#212121,#37474F)',accent:'#90A4AE',light:'#ECEFF1'},
+  'scenic':{bg:'linear-gradient(135deg,#1A237E,#283593)',accent:'#90CAF9',light:'#E3F2FD'},
+  'archteck':{bg:'linear-gradient(135deg,#37474F,#455A64)',accent:'#FFB300',light:'#FFF8E1'},
+  'chwero':{bg:'linear-gradient(135deg,#1A237E,#283593)',accent:'#9FA8DA',light:'#E8EAF6'},
+  'rhapsody-cakes':{bg:'linear-gradient(135deg,#880E4F,#D81B60)',accent:'#F48FB1',light:'#FCE4EC'},
+  'miveal':{bg:'linear-gradient(135deg,#004D40,#00695C)',accent:'#80CBC4',light:'#E0F2F1'},
+  'perfume-paradise':{bg:'linear-gradient(135deg,#4A148C,#6A1B9A)',accent:'#CE93D8',light:'#F3E5F5'},
+  'country-bistro':{bg:'linear-gradient(135deg,#33691E,#558B2F)',accent:'#C5E1A5',light:'#F1F8E9'},
+  'skyworth':{bg:'linear-gradient(135deg,#B71C1C,#C62828)',accent:'#EF9A9A',light:'#FFEBEE'},
+};
+
 const stores=[
-  {id:'naivas',cat:'supermarket',emoji:'🛒',name:'Naivas Supermarket',floor:'Ground Floor',imgs:['https://i.ibb.co/zVzp0J80/unnamed-5.jpg','https://i.ibb.co/sJ9gJshz/unnamed-2.jpg','https://i.ibb.co/KcZy8YWx/unnamed-14.jpg','https://i.ibb.co/MDdxMhrn/unnamed-8.jpg','https://i.ibb.co/r299M1Kb/unnamed-23.jpg','https://i.ibb.co/0jwG2zzF/unnamed-22.jpg','https://i.ibb.co/7NT9SB3f/unnamed-21.jpg'],tagline:'Your everyday shopping, fully sorted.',short:"Kenya's leading supermarket chain, fully stocked with groceries, electronics, clothing and more.",about:"Naivas Juja City Foodmarket is the anchor supermarket of the mall, offering a massive range of fresh produce, groceries, electronics, clothing, dairy, bakery goods, frozen foods, and a full liquor store. It also features a Naivas Café, a Food Court section, and a Money Market desk.",tags:['Groceries','Electronics','Clothing','Café','Food Court'],tagStyle:['a','b','c','a','b'],features:[{icon:'🥦',title:'Fresh Food Market',desc:'Farm-fresh fruits, vegetables, dairy, deli, and organic produce.'},{icon:'👗',title:'Clothing & Footwear',desc:'Casual to formal wear for men, women and children.'},{icon:'📱',title:'Electronics',desc:'TVs, fridges, phones, blenders, microwaves and more.'},{icon:'☕',title:'Naivas Café',desc:'Coffee, snacks and light meals inside the supermarket.'},{icon:'💧',title:'Money Market',desc:'Financial services and bill payment desk on-site.'}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Ground Floor, Juja City Mall'},
-  {id:'china-village',cat:'retail',emoji:'🏮',name:'China Village',floor:'First Floor',imgs:[],tagline:'One stop hypermarket — shop, game, and dine.',short:"Kenya's fast-growing hypermarket with electronics, furniture, fashion, VR gaming and a Chinese restaurant.",about:'China Village opened its second Kenyan hypermarket at Juja City Mall in December 2025, stocking thousands of products from electronics to fashion. It also houses a VR gaming centre and a full Chinese restaurant.',tags:['Electronics','Furniture','Fashion','VR Gaming','Restaurant'],tagStyle:['b','a','c','b','a'],features:[{icon:'🛍️',title:'Hypermarket',desc:'Thousands of products across electronics, hardware, fashion, toys and more.'},{icon:'🎮',title:'VR Gaming Centre',desc:'Modern Virtual Reality gaming at affordable rates.'},{icon:'🍜',title:'Chinese Restaurant',desc:'Authentic Chinese cuisine cooked fresh daily.'},{icon:'🪑',title:'Furniture & Décor',desc:'LED lighting, carpets, clocks, and elegant décor pieces.'}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'First Floor, Juja City Mall'},
+  {id:'naivas',cat:'supermarket',emoji:'🛒',name:'Naivas Supermarket',floor:'Ground Floor',imgs:['https://i.ibb.co/zVzp0J80/unnamed-5.jpg','https://i.ibb.co/sJ9gJshz/unnamed-2.jpg','https://i.ibb.co/KcZy8YWx/unnamed-14.jpg','https://i.ibb.co/MDdxMhrn/unnamed-8.jpg','https://i.ibb.co/r299M1Kb/unnamed-23.jpg','https://i.ibb.co/0jwG2zzF/unnamed-22.jpg','https://i.ibb.co/7NT9SB3f/unnamed-21.jpg'],tagline:'Your everyday shopping, fully sorted.',short:"Kenya's leading supermarket chain, fully stocked with groceries, electronics, clothing and more.",about:"Naivas Juja City Foodmarket is the anchor supermarket of the mall, offering a massive range of fresh produce, groceries, electronics, clothing, dairy, bakery goods, frozen foods, and a full liquor store. It also features a Naivas Café, a Food Court section, and a Money Market desk.",tags:['Groceries','Electronics','Clothing','Café','Food Court'],tagStyle:['a','b','c','a','b'],features:[{icon:'🥦',title:'Fresh Food Market',desc:'Farm-fresh fruits, vegetables, dairy, deli, and organic produce.'},{icon:'👗',title:'Clothing & Footwear',desc:'Casual to formal wear for men, women and children.'},{icon:'📱',title:'Electronics',desc:'TVs, fridges, phones, blenders, microwaves and more.'},{icon:'☕',title:'Naivas Café',desc:'Coffee, snacks and light meals inside the supermarket.'},{icon:'💧',title:'Money Market',desc:'Financial services and bill payment desk on-site.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'china-village',cat:'retail',emoji:'🏮',name:'China Village',floor:'First Floor',imgs:[],tagline:'One stop hypermarket — shop, game, and dine.',short:"Kenya's fast-growing hypermarket with electronics, furniture, fashion, VR gaming and a Chinese restaurant.",about:'China Village opened its second Kenyan hypermarket at Juja City Mall in December 2025, stocking thousands of products from electronics to fashion. It also houses a VR gaming centre and a full Chinese restaurant.',tags:['Electronics','Furniture','Fashion','VR Gaming','Restaurant'],tagStyle:['b','a','c','b','a'],features:[{icon:'🛍️',title:'Hypermarket',desc:'Thousands of products across electronics, hardware, fashion, toys and more.'},{icon:'🎮',title:'VR Gaming Centre',desc:'Modern Virtual Reality gaming at affordable rates.'},{icon:'🍜',title:'Chinese Restaurant',desc:'Authentic Chinese cuisine cooked fresh daily.'},{icon:'🪑',title:'Furniture & Décor',desc:'LED lighting, carpets, clocks, and elegant décor pieces.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'First Floor, Juja City Mall'},
   {id:'maxland',cat:'dining',emoji:'🍽️',name:'Maxland Restaurant & Hotel',floor:'On-Site',imgs:[],tagline:'Fine dining and comfortable stays in Juja.',short:'A 3-star hotel and restaurant with an outdoor pool, free breakfast, and local & international cuisine.',about:"Maxland Hotel & Restaurant is one of the original anchor tenants. The 3-star hotel offers 30 rooms with city views, free WiFi, daily housekeeping, and free continental breakfast. Guests enjoy an outdoor pool, children's pool, fitness centre, spa, garden, and a full bar.",tags:['Restaurant','Hotel','Bar','Pool','Spa'],tagStyle:['a','c','b','b','c'],features:[{icon:'🛏️',title:'Hotel Accommodation',desc:'30 modern rooms with city views, smart TVs, free WiFi.'},{icon:'🍳',title:'Free Breakfast',desc:'Complimentary continental breakfast for all hotel guests.'},{icon:'🏊',title:'Swimming Pool',desc:'Outdoor pool plus a dedicated children\'s pool.'},{icon:'💆',title:'Spa & Fitness',desc:'Spa treatments, massages, and a fully equipped fitness centre.'},{icon:'🍸',title:'Bar & Lounge',desc:'Relaxed bar and lounge with a great drinks selection.'}],hours:'Open 24 Hours (Hotel)',location:'On-Site, Juja City Mall Grounds'},
-  {id:'caffe-leo',cat:'dining',emoji:'☕',name:'Caffe Leo',floor:'Ground Floor',imgs:[],tagline:"Coolest coffee house & eatery in Kiambu County.",short:"A warm café and eatery serving sumptuous meals and amazing drinks at the mall's left entrance.",about:"Caffe Leo is one of Juja City Mall's most beloved spots — a cosy coffee house at the left entrance. Known as the coolest coffee house in Kiambu County, it serves freshly brewed coffees, teas, smoothies, juices, and full meals.",tags:['Coffee','Meals','Cold Drinks','Snacks','Breakfast'],tagStyle:['b','a','c','b','a'],features:[{icon:'☕',title:'Hot Drinks',desc:'Freshly brewed coffees, teas, lattes and cappuccinos.'},{icon:'🧃',title:'Cold Drinks',desc:'Juices, smoothies, frappes and chilled beverages.'},{icon:'🍽️',title:'Sumptuous Meals',desc:'Full meals, light bites and snacks any time of day.'},{icon:'📞',title:'Order by Phone',desc:'Call or WhatsApp 0724 415 020 to order in advance.'}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Ground Floor, Left Entrance — Juja City Mall'},
-  {id:'ranivor',cat:'beauty',emoji:'💅',name:'Ranivor Beauty Parlour',floor:'Ground Floor',imgs:[],tagline:'Look good, feel great — all in one salon.',short:'A full-service beauty parlour for men and women offering hair, nail, and grooming services.',about:'Ranivor Beauty Parlour offers a comprehensive catalogue of beauty services — from braiding, plaiting, weaving, and dreadlocks to hair colouring, tinting, cuts, and nail care for both men and women.',tags:['Hair','Nails','Men & Women','Weaving','Colouring'],tagStyle:['c','a','b','c','a'],features:[{icon:'✂️',title:'Hair Services',desc:'Braiding, plaiting, weaving, dreadlocks, and haircuts.'},{icon:'💇',title:'Tinting & Colouring',desc:'Professional colouring using quality hair products.'},{icon:'💅',title:'Nail Care',desc:'Manicures, pedicures and nail art.'},{icon:'👨',title:"Men's Grooming",desc:'Haircuts, beard trims and grooming for men.'}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Ground Floor, Juja City Mall'},
-  {id:'ranis',cat:'retail',emoji:'👗',name:"Rani's Collection",floor:'Ground Floor',imgs:[],tagline:'Fashion for every woman, every occasion.',short:"A ladies' fashion boutique stocking dresses, suits, office wear, casual and formal clothing.",about:"Rani's Collection carries a wide variety of women's clothing — from elegant dresses and tailored suits to office wear, casual pants, skirts, jeans, and shorts.",tags:['Ladies Fashion','Dresses','Office Wear','Casual','Formal'],tagStyle:['a','b','c','a','b'],features:[{icon:'👗',title:'Dresses & Suits',desc:'Elegant dresses and tailored suits for every occasion.'},{icon:'💼',title:'Office Wear',desc:'Smart, professional clothing for the modern working woman.'},{icon:'👖',title:'Casual & Everyday',desc:'Jeans, shorts, skirts, and tops for everyday wear.'},{icon:'✨',title:'Wide Variety',desc:'Something for every body type and budget.'}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Ground Floor, Juja City Mall'},
-  {id:'optek',cat:'retail',emoji:'👓',name:'Optek Opticians',floor:'Ground Floor',imgs:['https://i.ibb.co/G4gWbkwF/unnamed-16.jpg'],tagline:'See the world more clearly.',short:'Professional opticians offering eye tests, prescription glasses, sunglasses and contact lenses.',about:"Optek Opticians at Juja City Mall offers comprehensive eye care — from professional eye tests and prescriptions to a wide range of frames, lenses, sunglasses and contact lenses.",tags:['Eye Tests','Glasses','Sunglasses','Contact Lenses'],tagStyle:['a','b','c','a'],features:[{icon:'👁️',title:'Eye Tests',desc:'Professional eye examinations by qualified opticians.'},{icon:'🕶️',title:'Frames & Lenses',desc:'Wide range of frames and prescription lenses.'},{icon:'😎',title:'Sunglasses',desc:'Stylish sunglasses for men, women and children.'},{icon:'📋',title:'Prescriptions',desc:"Fill your optician's prescription quickly."}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Ground Floor, Juja City Mall'},
-  {id:'nila',cat:'services',emoji:'💊',name:'Nila Pharmaceuticals',floor:'Ground Floor',imgs:[],tagline:'Quality pharmacy care you can trust.',short:'A trusted Kenyan pharmacy chain dispensing prescription and OTC medications.',about:"Nila Pharmaceuticals Ltd is a reputable chain of dispensing pharmacies. Their Juja City Mall branch dispenses prescription and non-prescription medications and provides healthcare advice.",tags:['Pharmacy','Prescriptions','OTC Medicines','Advice'],tagStyle:['c','a','b','c'],features:[{icon:'💊',title:'Dispensing Pharmacy',desc:'Prescription and OTC medications by qualified professionals.'},{icon:'🩺',title:'Healthcare Advice',desc:'General health advice and patient counselling.'},{icon:'🏪',title:'Trusted Chain',desc:"Part of Nila's multi-branch network across Nairobi."}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Ground Floor, Juja City Mall'},
-  {id:'caremax',cat:'services',emoji:'🏥',name:'Caremax Health Ltd',floor:'Ground Floor',imgs:[],tagline:'Your full circle of care, right inside the mall.',short:'A professional medical centre offering consultations, health screenings and wellness services.',about:'Caremax Health Ltd is a trusted medical centre at Juja City Mall, part of the US Diaspora Health Initiative network, offering general consultations, diagnostics, and wellness programs.',tags:['Medical','Consultations','Wellness','Diagnostics'],tagStyle:['a','c','b','a'],features:[{icon:'👨‍⚕️',title:'Consultations',desc:'See a doctor for check-ups and general health concerns.'},{icon:'🩺',title:'Screenings',desc:'Routine and specialised health screenings.'},{icon:'💊',title:'Prescriptions',desc:'Medication and prescription management.'}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Ground Floor, Juja City Mall'},
-  {id:'equity',cat:'services',emoji:'🏦',name:'Equity Bank Desk',floor:'Ground Floor',imgs:[],tagline:'Banking made easy, right inside the mall.',short:"Equity Bank's official desk offering banking services, account management and agent banking.",about:"Equity Bank has a dedicated desk at Juja City Mall's Ground Floor for account services, deposits, withdrawals, loan enquiries, agent banking, and general Equity Bank support.",tags:['Banking','Deposits','Withdrawals','Loans','Agent Banking'],tagStyle:['a','c','b','a','c'],features:[{icon:'🏦',title:'Account Services',desc:'Open accounts, make deposits, withdrawals and transfers.'},{icon:'💳',title:'Agent Banking',desc:'Full Equity agent banking services on-site.'},{icon:'💰',title:'Loan Enquiries',desc:'Get information on personal, business and asset finance loans.'},{icon:'📱',title:'Equity Mobile',desc:'Help with Equity Mobile app and EazzyBanking services.'}],hours:'Mon–Fri: 8:00 AM – 4:00 PM',location:'Ground Floor, Juja City Mall'},
-  {id:'bata',cat:'retail',emoji:'👟',name:'Bata',floor:'Ground Floor',imgs:['https://i.ibb.co/yFNj1qQb/unnamed-12.jpg'],tagline:'Quality footwear for the whole family.',short:'Trusted footwear store with shoes, sandals, boots and more for men, women and children.',about:"Bata's Juja City Mall branch stocks shoes, sandals, boots, school shoes, formal footwear, and casual sneakers for the whole family.",tags:['Shoes','Sandals','Boots','Kids Footwear','School Shoes'],tagStyle:['b','c','a','b','c'],features:[{icon:'👟',title:'Casual & Sports',desc:'Sneakers and casual footwear for everyday wear.'},{icon:'👔',title:'Formal Footwear',desc:'Smart shoes and heels for office and formal occasions.'},{icon:'🎒',title:'School Shoes',desc:'Durable, affordable school shoes for children.'},{icon:'👨‍👩‍👧',title:'Family Range',desc:'Footwear for men, women and children.'}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Ground Floor, Juja City Mall'},
-  {id:'funworld',cat:'entertainment',emoji:'🎡',name:'Funworld Amusement Park',floor:'Outdoor',imgs:['https://i.ibb.co/gZ79cwN9/unnamed-15.jpg','https://i.ibb.co/XkVFsXF6/unnamed-24.jpg'],tagline:'2 acres of pure fun for kids and families.',short:"A 2-acre outdoor kids' amusement park with rides, games and activities for all ages.",about:"Funworld is Juja City Mall's iconic 2-acre kids' amusement park featuring rides, play areas, and games for all ages. Parents can relax at the food court while kids play safely.",tags:['Kids','Family','Rides','Games','Outdoor'],tagStyle:['a','c','b','a','c'],features:[{icon:'🎢',title:'Rides & Attractions',desc:'Multiple rides suited for different age groups.'},{icon:'🎮',title:'Games Area',desc:'Fun games and activities for all ages.'},{icon:'🌳',title:'2 Acre Outdoor Park',desc:'Fresh air and plenty of room to run around.'},{icon:'🔒',title:'Safe & Supervised',desc:'24-hr CCTV and trained staff on-site.'}],hours:'Mon–Sun: 9:00 AM – 5:00 PM',location:'Outdoor Grounds, Juja City Mall'},
+  {id:'caffe-leo',cat:'dining',emoji:'☕',name:'Caffe Leo',floor:'Ground Floor',imgs:[],tagline:"Coolest coffee house & eatery in Kiambu County.",short:"A warm café and eatery serving sumptuous meals and amazing drinks at the mall's left entrance.",about:"Caffe Leo is one of Juja City Mall's most beloved spots — a cosy coffee house at the left entrance. Known as the coolest coffee house in Kiambu County, it serves freshly brewed coffees, teas, smoothies, juices, and full meals.",tags:['Coffee','Meals','Cold Drinks','Snacks','Breakfast'],tagStyle:['b','a','c','b','a'],features:[{icon:'☕',title:'Hot Drinks',desc:'Freshly brewed coffees, teas, lattes and cappuccinos.'},{icon:'🧃',title:'Cold Drinks',desc:'Juices, smoothies, frappes and chilled beverages.'},{icon:'🍽️',title:'Sumptuous Meals',desc:'Full meals, light bites and snacks any time of day.'},{icon:'📞',title:'Order by Phone',desc:'Call or WhatsApp 0724 415 020 to order in advance.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Left Entrance — Juja City Mall'},
+  {id:'ranivor',cat:'beauty',emoji:'💅',name:'Ranivor Beauty Parlour',floor:'Ground Floor',imgs:[],tagline:'Look good, feel great — all in one salon.',short:'A full-service beauty parlour for men and women offering hair, nail, and grooming services.',about:'Ranivor Beauty Parlour offers a comprehensive catalogue of beauty services — from braiding, plaiting, weaving, and dreadlocks to hair colouring, tinting, cuts, and nail care for both men and women.',tags:['Hair','Nails','Men & Women','Weaving','Colouring'],tagStyle:['c','a','b','c','a'],features:[{icon:'✂️',title:'Hair Services',desc:'Braiding, plaiting, weaving, dreadlocks, and haircuts.'},{icon:'💇',title:'Tinting & Colouring',desc:'Professional colouring using quality hair products.'},{icon:'💅',title:'Nail Care',desc:'Manicures, pedicures and nail art.'},{icon:'👨',title:"Men's Grooming",desc:'Haircuts, beard trims and grooming for men.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'ranis',cat:'retail',emoji:'👗',name:"Rani's Collection",floor:'Ground Floor',imgs:[],tagline:'Fashion for every woman, every occasion.',short:"A ladies' fashion boutique stocking dresses, suits, office wear, casual and formal clothing.",about:"Rani's Collection carries a wide variety of women's clothing — from elegant dresses and tailored suits to office wear, casual pants, skirts, jeans, and shorts.",tags:['Ladies Fashion','Dresses','Office Wear','Casual','Formal'],tagStyle:['a','b','c','a','b'],features:[{icon:'👗',title:'Dresses & Suits',desc:'Elegant dresses and tailored suits for every occasion.'},{icon:'💼',title:'Office Wear',desc:'Smart, professional clothing for the modern working woman.'},{icon:'👖',title:'Casual & Everyday',desc:'Jeans, shorts, skirts, and tops for everyday wear.'},{icon:'✨',title:'Wide Variety',desc:'Something for every body type and budget.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'optek',cat:'retail',emoji:'👓',name:'Optek Opticians',floor:'Ground Floor',imgs:['https://i.ibb.co/G4gWbkwF/unnamed-16.jpg'],tagline:'See the world more clearly.',short:'Professional opticians offering eye tests, prescription glasses, sunglasses and contact lenses.',about:"Optek Opticians at Juja City Mall offers comprehensive eye care — from professional eye tests and prescriptions to a wide range of frames, lenses, sunglasses and contact lenses.",tags:['Eye Tests','Glasses','Sunglasses','Contact Lenses'],tagStyle:['a','b','c','a'],features:[{icon:'👁️',title:'Eye Tests',desc:'Professional eye examinations by qualified opticians.'},{icon:'🕶️',title:'Frames & Lenses',desc:'Wide range of frames and prescription lenses.'},{icon:'😎',title:'Sunglasses',desc:'Stylish sunglasses for men, women and children.'},{icon:'📋',title:'Prescriptions',desc:"Fill your optician's prescription quickly."}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'nila',cat:'services',emoji:'💊',name:'Nila Pharmaceuticals',floor:'Ground Floor',imgs:[],tagline:'Quality pharmacy care you can trust.',short:'A trusted Kenyan pharmacy chain dispensing prescription and OTC medications.',about:"Nila Pharmaceuticals Ltd is a reputable chain of dispensing pharmacies. Their Juja City Mall branch dispenses prescription and non-prescription medications and provides healthcare advice.",tags:['Pharmacy','Prescriptions','OTC Medicines','Advice'],tagStyle:['c','a','b','c'],features:[{icon:'💊',title:'Dispensing Pharmacy',desc:'Prescription and OTC medications by qualified professionals.'},{icon:'🩺',title:'Healthcare Advice',desc:'General health advice and patient counselling.'},{icon:'🏪',title:'Trusted Chain',desc:"Part of Nila's multi-branch network across Nairobi."}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'caremax',cat:'services',emoji:'🏥',name:'Caremax Health Ltd',floor:'Ground Floor',imgs:[],tagline:'Your full circle of care, right inside the mall.',short:'A professional medical centre offering consultations, health screenings and wellness services.',about:'Caremax Health Ltd is a trusted medical centre at Juja City Mall, part of the US Diaspora Health Initiative network, offering general consultations, diagnostics, and wellness programs.',tags:['Medical','Consultations','Wellness','Diagnostics'],tagStyle:['a','c','b','a'],features:[{icon:'👨‍⚕️',title:'Consultations',desc:'See a doctor for check-ups and general health concerns.'},{icon:'🩺',title:'Screenings',desc:'Routine and specialised health screenings.'},{icon:'💊',title:'Prescriptions',desc:'Medication and prescription management.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'equity',cat:'services',emoji:'🏦',name:'Equity Help Desk',floor:'Ground Floor',imgs:[],tagline:'Banking made easy, right inside the mall.',short:"Equity Bank's official help desk offering banking services, account management and agent banking.",about:"Equity Bank has a dedicated help desk at Juja City Mall's Ground Floor for account services, deposits, withdrawals, loan enquiries, agent banking, and general Equity Bank support.",tags:['Banking','Deposits','Withdrawals','Loans','Agent Banking'],tagStyle:['a','c','b','a','c'],features:[{icon:'🏦',title:'Account Services',desc:'Open accounts, make deposits, withdrawals and transfers.'},{icon:'💳',title:'Agent Banking',desc:'Full Equity agent banking services on-site.'},{icon:'💰',title:'Loan Enquiries',desc:'Get information on personal, business and asset finance loans.'},{icon:'📱',title:'Equity Mobile',desc:'Help with Equity Mobile app and EazzyBanking services.'}],hours:'Mon–Fri: 8:00 AM – 4:00 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'bata',cat:'retail',emoji:'👟',name:'Bata',floor:'Ground Floor',imgs:['https://i.ibb.co/yFNj1qQb/unnamed-12.jpg'],tagline:'Quality footwear for the whole family.',short:'Trusted footwear store with shoes, sandals, boots and more for men, women and children.',about:"Bata's Juja City Mall branch stocks shoes, sandals, boots, school shoes, formal footwear, and casual sneakers for the whole family.",tags:['Shoes','Sandals','Boots','Kids Footwear','School Shoes'],tagStyle:['b','c','a','b','c'],features:[{icon:'👟',title:'Casual & Sports',desc:'Sneakers and casual footwear for everyday wear.'},{icon:'👔',title:'Formal Footwear',desc:'Smart shoes and heels for office and formal occasions.'},{icon:'🎒',title:'School Shoes',desc:'Durable, affordable school shoes for children.'},{icon:'👨‍👩‍👧',title:'Family Range',desc:'Footwear for men, women and children.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'funworld',cat:'entertainment',emoji:'🎡',name:'Funworld Amusement Park',floor:'Outdoor',imgs:['https://i.ibb.co/gZ79cwN9/unnamed-15.jpg','https://i.ibb.co/XkVFsXF6/unnamed-24.jpg'],tagline:'2 acres of pure fun for kids and families.',short:"A 2-acre outdoor kids' amusement park with rides, games and activities for all ages.",about:"Funworld is Juja City Mall's iconic 2-acre kids' amusement park featuring rides, play areas, and games for all ages. Parents can relax at the food court while kids play safely.",tags:['Kids','Family','Rides','Games','Outdoor'],tagStyle:['a','c','b','a','c'],features:[{icon:'🎢',title:'Rides & Attractions',desc:'Multiple rides suited for different age groups.'},{icon:'🎮',title:'Games Area',desc:'Fun games and activities for all ages.'},{icon:'🌳',title:'2 Acre Outdoor Park',desc:'Fresh air and plenty of room to run around.'},{icon:'🔒',title:'Safe & Supervised',desc:'24-hr CCTV and trained staff on-site.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Outdoor Grounds, Juja City Mall'},
   {id:'banking',cat:'services',emoji:'🏧',name:'Banking Hall & ATMs',floor:'Ground Floor',imgs:[],tagline:'Your financial services, conveniently in one place.',short:'A dedicated banking hall with multiple ATMs, bank branches and financial services.',about:"Juja City Mall's Banking Hall hosts multiple ATM lobbies and bank branches for cash access, transfers, bill payments, and full banking services.",tags:['ATMs','Banking','Bill Pay','Money Transfer'],tagStyle:['b','a','c','b'],features:[{icon:'🏧',title:'Multiple ATMs',desc:'ATM lobbies from several major Kenyan banks.'},{icon:'🏦',title:'Bank Branches',desc:'Full branches for account services and transactions.'},{icon:'💳',title:'Bill Payment',desc:'Pay utilities, loans, and other bills conveniently.'}],hours:'Mon–Fri: 8:00 AM – 4:00 PM',location:'Ground Floor, Juja City Mall'},
   {id:'petrol',cat:'services',emoji:'⛽',name:'Petrol Station',floor:'Forecourt',imgs:[],tagline:'Fuel up before or after your shopping.',short:'An on-site petrol station right at the mall forecourt.',about:"Juja City Mall's on-site petrol station at the forecourt lets shoppers and tenants fuel up conveniently.",tags:['Petrol','Diesel','On-Site','Convenience'],tagStyle:['c','b','a','c'],features:[{icon:'⛽',title:'Petrol & Diesel',desc:'Full fuel services on the forecourt.'},{icon:'🚗',title:'Convenient Access',desc:'Drive in and out easily at the mall entrance.'}],hours:'Mon–Sun: Extended Hours',location:'Forecourt, Juja City Mall'},
+  {id:'linahs',cat:'retail',emoji:'👗',name:"Linah's Fashion",floor:'Ground Floor',imgs:[],tagline:'Trendy fashion for the modern woman.',short:"A fashion boutique offering stylish clothing and accessories for women.",about:"Linah's Fashion is a stylish boutique inside Juja City Mall offering a curated selection of trendy clothing and accessories for the modern woman.",tags:['Fashion','Ladies Wear','Accessories'],tagStyle:['a','b','c'],features:[{icon:'👗',title:'Ladies Fashion',desc:'Trendy and stylish clothing for every occasion.'},{icon:'✨',title:'Accessories',desc:'Bags, jewellery and accessories to complete your look.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'als-pizza',cat:'dining',emoji:'🍕',name:"Al's Pizza",floor:'Ground Floor',imgs:[],tagline:'Fresh pizza baked to perfection.',short:'A pizza restaurant serving freshly made pizzas and fast food.',about:"Al's Pizza serves freshly baked pizzas, fast food and beverages right inside Juja City Mall.",tags:['Pizza','Fast Food','Beverages'],tagStyle:['a','b','c'],features:[{icon:'🍕',title:'Fresh Pizzas',desc:'Freshly baked pizzas with a variety of toppings.'},{icon:'🥤',title:'Drinks & Sides',desc:'Beverages and sides to go with your meal.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'rhapsody',cat:'dining',emoji:'🍽️',name:'Rhapsody Delicacies',floor:'Ground Floor',imgs:[],tagline:'Delicious food, great vibes.',short:'A restaurant serving a wide range of delicious local and continental dishes.',about:'Rhapsody Delicacies is a popular dining spot inside Juja City Mall, serving a wide menu of local and continental dishes in a warm and welcoming atmosphere.',tags:['Restaurant','Local Cuisine','Continental'],tagStyle:['a','b','c'],features:[{icon:'🍽️',title:'Full Menu',desc:'Wide range of local and continental dishes.'},{icon:'☕',title:'Drinks & Desserts',desc:'Beverages and desserts to round off your meal.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'pizza-city',cat:'dining',emoji:'🍕',name:'Pizza City',floor:'Ground Floor',imgs:[],tagline:'Your city, your pizza.',short:'A pizza joint serving freshly made pizzas, burgers and fast food.',about:'Pizza City at Juja City Mall serves freshly made pizzas, burgers, fries and other fast food favourites.',tags:['Pizza','Burgers','Fast Food'],tagStyle:['b','a','c'],features:[{icon:'🍕',title:'Pizzas',desc:'Freshly made pizzas with generous toppings.'},{icon:'🍔',title:'Burgers & Fries',desc:'Juicy burgers and crispy fries.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'jory',cat:'retail',emoji:'🏺',name:'Jory Households',floor:'Ground Floor',imgs:[],tagline:'Quality Turkish household products.',short:'A household goods store specialising in quality Turkish products for your home.',about:'Jory Households stocks a wide range of quality Turkish household products — from kitchenware and home décor to bedding, towels and everyday essentials.',tags:['Household','Turkish Products','Home Décor'],tagStyle:['a','b','c'],features:[{icon:'🏺',title:'Turkish Products',desc:'Imported quality household goods from Turkey.'},{icon:'🛏️',title:'Home Essentials',desc:'Bedding, towels, kitchenware and more.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'teebien',cat:'retail',emoji:'👔',name:'Teebien Collections',floor:'Ground Floor',imgs:[],tagline:'Fashion that speaks for itself.',short:'A fashion boutique offering clothing and accessories for men and women.',about:'Teebien Collections is a stylish fashion boutique at Juja City Mall offering a wide range of clothing and accessories for both men and women.',tags:['Fashion','Men & Women','Accessories'],tagStyle:['b','a','c'],features:[{icon:'👔',title:'Menswear',desc:'Smart and casual clothing for men.'},{icon:'👗',title:'Womenswear',desc:'Stylish outfits and accessories for women.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'legacy-dental',cat:'services',emoji:'🦷',name:'Legacy Dental Juja',floor:'Ground Floor',imgs:[],tagline:'Your smile is our priority.',short:'A professional dental clinic offering comprehensive dental care services.',about:'Legacy Dental Juja is a fully equipped dental clinic inside Juja City Mall, offering dental check-ups, fillings, extractions, whitening, and orthodontics.',tags:['Dental','Check-ups','Whitening','Orthodontics'],tagStyle:['a','b','c','a'],features:[{icon:'🦷',title:'Dental Check-ups',desc:'Comprehensive oral health examinations.'},{icon:'😁',title:'Teeth Whitening',desc:'Professional whitening for a brighter smile.'},{icon:'🔧',title:'Fillings & Extractions',desc:'Restorative dental procedures by qualified dentists.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'azone',cat:'retail',emoji:'🔌',name:'Azone Appliance Experts',floor:'Ground Floor',imgs:[],tagline:'Your trusted home appliance specialists.',short:'A home appliances store offering a wide range of electronics and appliances.',about:'Azone Appliance Experts stocks a comprehensive range of home appliances — from TVs, fridges and washing machines to small kitchen appliances and electronics.',tags:['Appliances','Electronics','Home'],tagStyle:['b','a','c'],features:[{icon:'🔌',title:'Home Appliances',desc:'Wide range of home appliances at competitive prices.'},{icon:'📱',title:'Electronics',desc:'TVs, sound systems and small electronics.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'eyetti',cat:'retail',emoji:'🧶',name:'Eyetti Mart',floor:'Ground Floor',imgs:[],tagline:'Beaded crafts, knitting & seeing products.',short:'A unique craft store specialising in beaded products, knitting supplies and seeing aids.',about:'Eyetti Mart is a one-of-a-kind shop at Juja City Mall offering handcrafted beaded products, knitting supplies, sewing materials and seeing products.',tags:['Beaded Products','Knitting','Crafts','Sewing'],tagStyle:['c','a','b','c'],features:[{icon:'🧶',title:'Knitting & Sewing',desc:'Quality knitting wool, needles and sewing supplies.'},{icon:'📿',title:'Beaded Products',desc:'Handcrafted beaded jewellery and accessories.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'meraki',cat:'retail',emoji:'👜',name:'Meraki Boutique',floor:'Ground Floor',imgs:[],tagline:'Fashion with soul.',short:'A boutique offering curated fashion pieces and accessories for women.',about:'Meraki Boutique brings carefully curated fashion pieces and accessories to Juja City Mall.',tags:['Boutique','Ladies Fashion','Accessories'],tagStyle:['a','b','c'],features:[{icon:'👜',title:'Curated Fashion',desc:'Hand-picked clothing pieces for the modern woman.'},{icon:'💎',title:'Accessories',desc:'Jewellery, bags and accessories to match.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'shwari',cat:'services',emoji:'🚚',name:'Shwari Movers & Cleaners',floor:'Ground Floor',imgs:[],tagline:'Move easy, live clean.',short:'Professional moving and cleaning services based at Juja City Mall.',about:'Shwari Movers & Cleaners offers professional relocation and cleaning services for homes and offices across Juja.',tags:['Moving','Cleaning','Home Services'],tagStyle:['b','c','a'],features:[{icon:'🚚',title:'Moving Services',desc:'Professional home and office relocation services.'},{icon:'🧹',title:'Cleaning Services',desc:'Thorough home and office cleaning by trained staff.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'mwatu',cat:'dining',emoji:'🍛',name:'Mwatu Restaurant',floor:'Ground Floor',imgs:[],tagline:'Authentic local flavours, served fresh.',short:'A local restaurant serving authentic Kenyan cuisine and home-style meals.',about:'Mwatu Restaurant offers a hearty menu of authentic Kenyan cuisine — from ugali and nyama choma to pilau and fresh vegetables.',tags:['Kenyan Cuisine','Nyama Choma','Local Food'],tagStyle:['a','c','b'],features:[{icon:'🍛',title:'Kenyan Cuisine',desc:'Authentic local dishes prepared fresh daily.'},{icon:'🥩',title:'Nyama Choma',desc:'Freshly grilled meat and accompaniments.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'flame',cat:'dining',emoji:'🔥',name:'Flame Flavours',floor:'Ground Floor',imgs:[],tagline:'Flavour that hits different.',short:'A restaurant and grill serving flame-grilled meats, burgers and flavourful dishes.',about:'Flame Flavours specialises in flame-grilled meats, burgers, wraps and bold flavoured dishes.',tags:['Grill','Burgers','Flame Grilled'],tagStyle:['a','b','c'],features:[{icon:'🔥',title:'Flame Grilled',desc:'Meats and dishes cooked over an open flame.'},{icon:'🍔',title:'Burgers & Wraps',desc:'Juicy burgers and flavourful wraps.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'ranivor-spa',cat:'beauty',emoji:'💆',name:'Ranivor Spa',floor:'Ground Floor',imgs:[],tagline:'Relax, restore, rejuvenate.',short:'A full-service spa offering massages, facials and body treatments.',about:'Ranivor Spa at Juja City Mall offers a full range of spa treatments — from Swedish and deep tissue massages to facials, body scrubs and relaxation therapies.',tags:['Spa','Massage','Facials','Body Treatments'],tagStyle:['c','a','b','c'],features:[{icon:'💆',title:'Massages',desc:'Swedish, deep tissue and relaxation massages.'},{icon:'✨',title:'Facials',desc:'Skin-nourishing facial treatments.'},{icon:'🛁',title:'Body Treatments',desc:'Body scrubs, wraps and rejuvenation therapies.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'juja-wellness',cat:'beauty',emoji:'🌿',name:'Juja Wellness Gallery',floor:'Ground Floor',imgs:[],tagline:'Wellness inside and out.',short:'A wellness centre offering holistic health and beauty services.',about:'Juja Wellness Gallery is a holistic wellness centre at Juja City Mall offering a range of health and beauty services.',tags:['Wellness','Holistic Health','Beauty'],tagStyle:['b','a','c'],features:[{icon:'🌿',title:'Holistic Wellness',desc:'Therapies designed for mind, body and soul.'},{icon:'💊',title:'Health Products',desc:'Wellness supplements and health products.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'trudge',cat:'retail',emoji:'👟',name:'Trudge Life',floor:'Ground Floor',imgs:[],tagline:'Street style, everyday hustle.',short:'A streetwear and lifestyle clothing store for the youth.',about:'Trudge Life is a streetwear and lifestyle brand store at Juja City Mall, offering trendy urban fashion, sneakers and accessories for the youth.',tags:['Streetwear','Youth Fashion','Sneakers'],tagStyle:['a','b','c'],features:[{icon:'👟',title:'Sneakers',desc:'Latest sneaker styles and urban footwear.'},{icon:'👕',title:'Streetwear',desc:'Trendy urban clothing for the youth.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'scenic',cat:'services',emoji:'📸',name:'Scenic Photo Factory',floor:'Ground Floor',imgs:[],tagline:'Capturing your best moments.',short:'A professional photography studio offering portraits, events and printing services.',about:'Scenic Photo Factory is a professional photography studio at Juja City Mall offering portrait sessions, event photography, photo printing and ID photo services.',tags:['Photography','Portraits','Printing','Events'],tagStyle:['b','c','a','b'],features:[{icon:'📸',title:'Portrait Sessions',desc:'Professional portrait photography.'},{icon:'🖨️',title:'Photo Printing',desc:'High quality photo prints in all sizes.'},{icon:'🪪',title:'ID Photos',desc:'Passport, ID and visa photo services.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'archteck',cat:'services',emoji:'🏗️',name:'Archteck Contractors',floor:'Ground Floor',imgs:[],tagline:'Building your vision into reality.',short:'A professional construction and contracting company based at Juja City Mall.',about:'Archteck Contractors Company offers architectural design, construction, renovation and project management services.',tags:['Construction','Architecture','Renovation'],tagStyle:['a','b','c'],features:[{icon:'🏗️',title:'Construction',desc:'Professional building and construction services.'},{icon:'📐',title:'Architectural Design',desc:'Creative and functional design solutions.'},{icon:'🔧',title:'Renovation',desc:'Home and office renovation and remodelling.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'chwero',cat:'services',emoji:'⚖️',name:'Chwero & Company Advocates',floor:'Ground Floor',imgs:[],tagline:'Justice. Integrity. Excellence.',short:'A law firm offering legal services and advocacy based at Juja City Mall.',about:'Chwero & Company Advocates offers legal services including conveyancing, civil litigation, family law, contract drafting and general legal advisory.',tags:['Legal Services','Advocates','Law Firm'],tagStyle:['b','a','c'],features:[{icon:'⚖️',title:'Legal Advisory',desc:'Expert legal advice on a wide range of matters.'},{icon:'🏠',title:'Conveyancing',desc:'Property transactions and title deed transfers.'},{icon:'📋',title:'Contract Drafting',desc:'Professional drafting and review of contracts.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'rhapsody-cakes',cat:'dining',emoji:'🎂',name:'Rhapsody Cake House',floor:'Ground Floor',imgs:[],tagline:'Every celebration deserves a masterpiece.',short:'A cake and pastry shop offering custom cakes, cupcakes and baked goods.',about:'Rhapsody Cake House specialises in custom celebration cakes, cupcakes, pastries and baked goods.',tags:['Cakes','Custom Orders','Pastries','Celebrations'],tagStyle:['c','a','b','c'],features:[{icon:'🎂',title:'Custom Cakes',desc:'Bespoke celebration cakes for all occasions.'},{icon:'🧁',title:'Cupcakes & Pastries',desc:'Freshly baked cupcakes and pastries daily.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'miveal',cat:'retail',emoji:'🪟',name:'Miveal Curtains & Interiors',floor:'Ground Floor',imgs:[],tagline:'Transform your space.',short:'An interiors store specialising in curtains, blinds and home décor.',about:'Miveal Curtains & Interiors offers a stunning range of curtains, blinds, and interior décor solutions.',tags:['Curtains','Blinds','Home Décor','Interiors'],tagStyle:['a','b','c','a'],features:[{icon:'🪟',title:'Curtains & Blinds',desc:'Wide range of curtains and blinds for every space.'},{icon:'🛋️',title:'Interior Décor',desc:'Home and office interior decoration solutions.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'perfume-paradise',cat:'retail',emoji:'🌸',name:'Perfume Paradise',floor:'Ground Floor',imgs:[],tagline:'Find your signature scent.',short:'A fragrance store offering a wide selection of perfumes and body products.',about:'Perfume Paradise stocks a wide and carefully curated selection of perfumes, colognes, body sprays and fragrance products for men and women.',tags:['Perfumes','Fragrances','Body Products'],tagStyle:['b','c','a'],features:[{icon:'🌸',title:'Perfumes',desc:'Wide selection of local and international fragrances.'},{icon:'🧴',title:'Body Products',desc:'Body sprays, lotions and fragrance accessories.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'country-bistro',cat:'dining',emoji:'🥗',name:'Country Bistro',floor:'Ground Floor',imgs:[],tagline:'Good food, good company.',short:'A bistro restaurant serving fresh, wholesome meals in a relaxed atmosphere.',about:'Country Bistro at Juja City Mall offers a menu of fresh, wholesome meals in a relaxed and welcoming setting.',tags:['Bistro','Fresh Meals','Casual Dining'],tagStyle:['a','c','b'],features:[{icon:'🥗',title:'Fresh Meals',desc:'Wholesome, freshly prepared dishes daily.'},{icon:'☕',title:'Beverages',desc:'Hot and cold drinks to complement your meal.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
+  {id:'skyworth',cat:'retail',emoji:'📺',name:'Skyworth TV',floor:'Ground Floor',imgs:[],tagline:'See the difference.',short:'Official Skyworth showroom and sales outlet for TVs and electronics.',about:'Skyworth TV at Juja City Mall is an official showroom offering the latest Smart TVs, Android TVs and home entertainment systems.',tags:['TVs','Smart TVs','Electronics','Skyworth'],tagStyle:['b','a','c','b'],features:[{icon:'📺',title:'Smart TVs',desc:'Latest Skyworth Smart and Android TV models.'},{icon:'🔊',title:'Home Entertainment',desc:'Sound systems and home entertainment solutions.'},{icon:'🛠️',title:'After-Sales Support',desc:'Warranty and after-sales service available.'}],hours:'Mon–Sun: 7:00 AM – 9:30 PM',location:'Ground Floor, Juja City Mall'},
 ];
 
 const promos=[
@@ -427,8 +537,8 @@ const promos=[
   {type:'new',color:'var(--accent)',title:'Caffe Leo Happy Hour',desc:'Visit Caffe Leo between 10 AM – 12 PM on weekdays for special discounted prices on all beverages.',store:'Caffe Leo',date:'Mon–Fri, 10AM–12PM',cta:'Visit Café',storeId:'caffe-leo'},
 ];
 
-let activeFilter='all', searchQuery='';
-let slideIndex=0, slideTimer=null;
+let activeFilter='all',searchQuery='';
+let slideIndex=0,slideTimer=null;
 
 function updateSlide(){
   const imgs=document.querySelectorAll('#slideshow img');
@@ -436,31 +546,18 @@ function updateSlide(){
   imgs.forEach((img,i)=>img.classList.toggle('active',i===slideIndex));
   dots.forEach((d,i)=>d.classList.toggle('active',i===slideIndex));
 }
-function nextSlide(){
-  const imgs=document.querySelectorAll('#slideshow img');
-  if(!imgs.length)return;
-  slideIndex=(slideIndex+1)%imgs.length;
-  updateSlide();
-}
-function prevSlide(){
-  const imgs=document.querySelectorAll('#slideshow img');
-  if(!imgs.length)return;
-  slideIndex=(slideIndex-1+imgs.length)%imgs.length;
-  updateSlide();
-}
+function nextSlide(){const imgs=document.querySelectorAll('#slideshow img');if(!imgs.length)return;slideIndex=(slideIndex+1)%imgs.length;updateSlide();}
+function prevSlide(){const imgs=document.querySelectorAll('#slideshow img');if(!imgs.length)return;slideIndex=(slideIndex-1+imgs.length)%imgs.length;updateSlide();}
 function goSlide(i){slideIndex=i;updateSlide();}
-function startSlideshow(){if(slideTimer)clearInterval(slideTimer);slideTimer=setInterval(nextSlide,3000);}
+function startSlideshow(){if(slideTimer)clearInterval(slideTimer);slideTimer=setInterval(nextSlide,3500);}
 function stopSlideshow(){if(slideTimer){clearInterval(slideTimer);slideTimer=null;}}
 
 function renderStores(){
   const grid=document.getElementById('stores-grid');
   const countEl=document.getElementById('search-count');
   let list=activeFilter==='all'?[...stores]:stores.filter(s=>s.cat===activeFilter);
-  if(searchQuery){
-    const q=searchQuery.toLowerCase();
-    list=list.filter(s=>s.name.toLowerCase().includes(q)||s.short.toLowerCase().includes(q)||s.tags.some(t=>t.toLowerCase().includes(q)));
-  }
-  countEl.textContent=searchQuery?`${list.length} result${list.length!==1?'s':''} for "${searchQuery}"`:'';
+  if(searchQuery){const q=searchQuery.toLowerCase();list=list.filter(s=>s.name.toLowerCase().includes(q)||s.short.toLowerCase().includes(q)||s.tags.some(t=>t.toLowerCase().includes(q)));}
+  countEl.textContent=searchQuery?`${list.length} result${list.length!==1?'s':''} found for "${searchQuery}"`:'';
   if(!list.length){grid.innerHTML=`<div class="no-results">😕 No stores found for "<strong>${searchQuery}</strong>".</div>`;return;}
   grid.innerHTML=list.map(s=>`
     <div class="store-card" onclick="openStore('${s.id}')">
@@ -495,6 +592,9 @@ function filterStores(cat,btn){document.querySelectorAll('.filter-btn').forEach(
 function openStore(id){
   const s=stores.find(x=>x.id===id);if(!s)return;
   stopSlideshow();slideIndex=0;
+  const b=brands[id]||{bg:'linear-gradient(135deg,var(--primary-deep),var(--primary))',accent:'var(--accent)',light:'var(--cream)'};
+  document.getElementById('sp-hero').style.background=b.bg;
+  document.getElementById('sp-label').style.color=b.accent;
   document.getElementById('sp-emoji').textContent=s.emoji;
   document.getElementById('sp-name').textContent=s.name;
   document.getElementById('sp-floor').textContent=s.floor;
@@ -513,14 +613,21 @@ function openStore(id){
   } else {
     document.getElementById('sp-img-wrap').innerHTML='';
   }
-  document.getElementById('sp-features').innerHTML=s.features.map(f=>`<div class="feat-card"><div class="feat-icon">${f.icon}</div><h4>${f.title}</h4><p>${f.desc}</p></div>`).join('');
+  document.getElementById('sp-features').innerHTML=s.features.map(f=>`
+    <div class="feat-card" style="background:${b.light};">
+      <div class="feat-icon">${f.icon}</div>
+      <h4 style="color:${b.accent}">${f.title}</h4>
+      <p>${f.desc}</p>
+    </div>`).join('');
   document.getElementById('sp-info-row').innerHTML=`
-    <div class="info-box"><h4>Store Information</h4>
+    <div class="info-box">
+      <h4 style="color:${b.accent}">📋 Store Information</h4>
       <div class="info-row"><span>Location</span><span>${s.location}</span></div>
       <div class="info-row"><span>Trading Hours</span><span>${s.hours}</span></div>
       <div class="info-row"><span>Category</span><span>${s.cat.charAt(0).toUpperCase()+s.cat.slice(1)}</span></div>
     </div>
-    <div class="info-box"><h4>Services Offered</h4>
+    <div class="info-box">
+      <h4 style="color:${b.accent}">✅ Services Offered</h4>
       ${s.tags.map((t,i)=>`<div class="info-row"><span>${t}</span><span class="tag tag-${s.tagStyle[i]||'a'}" style="font-size:11px;">Available</span></div>`).join('')}
     </div>`;
   showPage('store');window.scrollTo(0,0);
